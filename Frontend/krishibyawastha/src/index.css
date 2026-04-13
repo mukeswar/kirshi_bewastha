@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----------------------------------------------
+   Base Theme Variables
+---------------------------------------------- */
+:root {
+  --primary: #00AE42;
+  --secondary: #008C35;
+  --text-normal: #000000;
+  --bg-normal: #F9FAFB;
+
+  --button-shadow: rgba(0, 174, 66, 0.35);
+}
+
+body {
+  background: var(--bg-normal);
+  color: var(--text-normal);
+  font-family: 'Inter', sans-serif;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* ----------------------------------------------
+   Links + NavLinks
+---------------------------------------------- */
+a,
+.nav-link {
+  color: var(--text-normal);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+a:hover,
+.nav-link:hover {
+  color: var(--primary);
+  transform: scale(1.03);
+}
+
+/* Active state (NavLink isActive) */
+.active-nav {
+  color: var(--primary);
+}
+
+/* ----------------------------------------------
+   Buttons (Reusable Global Classes)
+---------------------------------------------- */
+@layer components {
+
+  /* Filled button */
+  .btn-primary {
+    @apply px-5 py-2 font-medium transition-all border border-transparent inline-flex items-center justify-center;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: white;
+    color: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 0 10px var(--button-shadow);
+    transform: scale(1.05);
+  }
+
+  /* Outline button */
+  .btn-outline {
+    @apply px-5 py-2 font-medium transition-all bg-white inline-flex items-center justify-center;
+    border-radius: 10px;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+  }
+
+  .btn-outline:hover {
+    background: white;
+    color: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 0 10px var(--button-shadow);
+    transform: scale(1.05);
+  }
+
+  /* ---- Reusable card + badge for Latest / future cards ---- */
+  .card {
+    @apply bg-white rounded-3xl border border-gray-100 shadow-md;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
+  }
+
+  .badge-soft {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  /* ---- Reusable card + badge for Latest / future cards ---- */
+  .card {
+    @apply bg-white rounded-3xl border border-gray-100 shadow-md;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
+  }
+
+  .badge-soft {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  /* ---- Reusable form field styles ---- */
+  .form-group {
+    @apply w-full;
+  }
+
+  .form-label {
+    @apply block text-xs sm:text-sm font-medium text-gray-700 mb-1;
+  }
+
+  .input-base {
+    @apply w-full px-4 py-2.5 text-sm border border-gray-200 rounded-xl bg-gray-50 placeholder:text-gray-400 outline-none transition-all duration-200 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200;
+  }
+
+  .textarea-base {
+    @apply w-full px-4 py-2.5 text-sm border border-gray-200 rounded-xl bg-gray-50 placeholder:text-gray-400 outline-none transition-all duration-200 min-h-[120px] resize-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200;
+  }
+
+  .select-base {
+    @apply input-base pr-10 cursor-pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: none !important;
+  }
+
+  /* Hide arrow in old Edge/IE */
+  .select-base::-ms-expand {
+    display: none;
+  }
+
+}
+
+
+/* Make root stretch full height so flex layouts behave nicely */
+html,
+body,
+#root {
+  height: 100%;
+}
